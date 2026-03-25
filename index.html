@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>The AI Side-Hustle | 2026 Student Blueprint</title>
+    <meta name="description" content="A boring, repeatable system to earning ₹15,000/month using AI tools. No motivation. Just math.">
+    <meta property="og:title" content="The AI Side-Hustle: 2026 Blueprint">
+    <meta property="og:description" content="Stop trying to be motivated. Start being mathematical. The student guide to AI income.">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Space+Grotesk:wght@300;600;700&display=swap" rel="stylesheet">
+    <!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1568618567676694');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1568618567676694&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --bg: #030014;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --primary: #7000df;
+            --secondary: #00c6ff;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --font-body: 'Outfit', sans-serif;
+            --font-display: 'Space Grotesk', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- ADVANCED BACKGROUND (THE AURORA) --- */
+        .aurora-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            background: var(--bg);
+            overflow: hidden;
+        }
+        
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 20s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .blob-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: var(--primary); animation-delay: 0s; }
+        .blob-2 { bottom: -10%; right: -10%; width: 60vw; height: 60vw; background: var(--secondary); animation-delay: -5s; }
+        .blob-3 { top: 30%; left: 30%; width: 40vw; height: 40vw; background: #ff0055; opacity: 0.2; animation-delay: -10s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 50px) scale(1.1); }
+        }
+
+        /* --- LAYOUT UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        section { padding: 120px 0; }
+        
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; }
+        
+        .hero-title {
+            font-size: clamp(3.5rem, 8vw, 6rem);
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: -0.04em;
+            background: linear-gradient(to right, #fff, #b4b4b4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-sub {
+            text-align: center;
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+            line-height: 1.6;
+        }
+
+        /* --- FLOATING NAVBAR --- */
+        .navbar {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            padding: 12px 24px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: max-content;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover { color: #fff; }
+
+        .nav-btn {
+            background: #fff;
+            color: #000;
+            padding: 8px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: transform 0.2s;
+        }
+        
+        .nav-btn:hover { transform: scale(1.05); }
+
+        /* --- PREMIUM CARDS (TILT EFFECT) --- */
+        .tilt-card {
+            background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            transition: transform 0.1s;
+            transform-style: preserve-3d;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tilt-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            perspective: 1000px; /* Needed for 3D tilt */
+        }
+
+        .icon-box {
+            width: 50px; height: 50px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 1.5rem;
+            border: 1px solid var(--glass-border);
+        }
+
+        /* --- PRICING SECTION --- */
+        .pricing-hero {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto;
+            border-radius: 30px;
+            padding: 3px; /* For border gradient */
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            box-shadow: 0 0 100px rgba(112, 0, 223, 0.3);
+        }
+
+        .pricing-inner {
+            background: #050505;
+            border-radius: 28px;
+            padding: 50px;
+            text-align: center;
+            position: relative;
+            height: 100%;
+        }
+
+        .price-tag {
+            font-family: var(--font-display);
+            font-size: 5rem;
+            font-weight: 700;
+            margin: 1rem 0;
+            background: linear-gradient(180deg, #fff, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cta-button {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            margin-top: 30px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: #fff;
+            text-decoration: none;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: pulse-glow 3s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(112, 0, 223, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(112, 0, 223, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(112, 0, 223, 0); }
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        /* --- ANIMATIONS --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .navbar { width: 90%; bottom: 20px; justify-content: center; gap: 1.5rem; }
+            .hero-title { font-size: 3rem; }
+            section { padding: 80px 0; }
+            .grid-3 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="aurora-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <section style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <span style="border: 1px solid var(--primary); color: #dbd2ff; padding: 6px 16px; border-radius: 30px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; background: rgba(112, 0, 223, 0.1);">2026 Edition</span>
+            </div>
+            
+            <h1 class="hero-title fade-in">The Side Hustle <br> <span class="gradient-text">Cheat Code.</span></h1>
+            
+            <p class="hero-sub fade-in">
+                Stop trying to be "motivated." Start being mathematical.<br>
+                The boring, repeatable system to earning <strong style="color:#fff">₹15,000/month</strong> as a student.
+            </p>
+
+            <div style="text-align: center;" class="fade-in">
+                <a href="https://imojo.in/JEubLy" class="cta-button" style="display: inline-block; width: auto; padding: 18px 40px; border-radius: 50px;">
+                    Get The Blueprint
+                </a>
+                <div style="margin-top: 15px; font-size: 0.9rem; opacity: 0.6;">
+                    🔒 Instant Access • PDF Download
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="learn">
+        <div class="container">
+            <h2 class="fade-in" style="font-size: 3rem; margin-bottom: 60px; text-align: center;">Why you're stuck at ₹0.</h2>
+            
+            <div class="grid-3">
+                <div class="tilt-card fade-in">
+                    <div class="icon-box">❌</div>
+                    <h3 style="margin-bottom: 10px; font-size: 1.4rem;">The "Creator" Trap</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">
+                        You think you need to be a writer or designer. You don't. Businesses pay for <em>relief</em>, not art. Stop creating; start managing.
+                    </p>
+                </div>
+
+                <div class="tilt-card fade-in" style="transition-delay: 0.1s;">
+                    <div class="icon-box">📉</div>
+                    <h3 style="margin-bottom: 10px; font-size: 1.4rem;">The "Motivation" Myth</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">
+                        Motivation is noisy and unreliable. We replace it with math. 15 clients x ₹1,000. That's it. No manifesting required.
+                    </p>
+                </div>
+
+                <div class="tilt-card fade-in" style="transition-delay: 0.2s;">
+                    <div class="icon-box">💸</div>
+                    <h3 style="margin-bottom: 10px; font-size: 1.4rem;">The Tech Barrier</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">
+                        "I need money to make money." False. Our 'Zero-Rupee Stack' lets you start tonight without spending a single paisa.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--glass-border); border-radius: 30px; padding: 60px 40px; backdrop-filter: blur(20px);">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 50px;">
+                    <h2 class="fade-in" style="font-size: 2.5rem; max-width: 400px;">What's inside the <span style="color: var(--secondary);">Black Box</span>?</h2>
+                    <p class="fade-in" style="max-width: 400px; color: var(--text-muted);">A 70+ page manual that removes the guesswork. Here is your new operating system.</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px;">
+                    <div class="fade-in">
+                        <div style="color: var(--primary); font-weight: 700; margin-bottom: 10px;">MODULE 01</div>
+                        <h4 style="font-size: 1.2rem; margin-bottom: 10px;">The Manager Mindset</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-muted);">Shift from "doing" to "directing."</p>
+                    </div>
+                    <div class="fade-in">
+                        <div style="color: var(--primary); font-weight: 700; margin-bottom: 10px;">MODULE 03</div>
+                        <h4 style="font-size: 1.2rem; margin-bottom: 10px;">The ₹0 Tech Stack</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-muted);">Tools that cost nothing but print money.</p>
+                    </div>
+                    <div class="fade-in">
+                        <div style="color: var(--primary); font-weight: 700; margin-bottom: 10px;">MODULE 05</div>
+                        <h4 style="font-size: 1.2rem; margin-bottom: 10px;">The "Free Sample"</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-muted);">Get clients without ever "selling."</p>
+                    </div>
+                    <div class="fade-in">
+                        <div style="color: var(--primary); font-weight: 700; margin-bottom: 10px;">APPENDIX</div>
+                        <h4 style="font-size: 1.2rem; margin-bottom: 10px;">7-Day Installation</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-muted);">Day-by-day execution plan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <div class="container">
+            <div class="pricing-hero tilt-card">
+                <div class="pricing-inner">
+                    <span style="background: #fff; color: #000; font-weight: 700; padding: 4px 12px; border-radius: 4px; font-size: 0.8rem;">LIMITED OFFER</span>
+                    <h3 style="margin-top: 20px; font-size: 1.8rem;">The AI Side-Hustle</h3>
+                    <p style="color: var(--text-muted);">Complete 2026 Student Blueprint</p>
+                    
+                    <div class="price-tag">₹149</div>
+                    
+                    <ul style="text-align: left; margin: 30px 0; list-style: none; color: #ddd;">
+                        <li style="margin-bottom: 15px; display: flex; align-items: center;">
+                            <span style="color: var(--secondary); margin-right: 10px;">✓</span> 70+ Page PDF Guide
+                        </li>
+                        <li style="margin-bottom: 15px; display: flex; align-items: center;">
+                            <span style="color: var(--secondary); margin-right: 10px;">✓</span> Copy-Paste Prompt Library
+                        </li>
+                        <li style="margin-bottom: 15px; display: flex; align-items: center;">
+                            <span style="color: var(--secondary); margin-right: 10px;">✓</span> Non-Salesy Outreach Templates
+                        </li>
+                        <li style="margin-bottom: 15px; display: flex; align-items: center;">
+                            <span style="color: var(--secondary); margin-right: 10px;">✓</span> Lifetime Updates
+                        </li>
+                    </ul>
+
+                    <a href="https://imojo.in/JEubLy" class="cta-button">Instant Access</a>
+                    <p style="margin-top: 15px; font-size: 0.8rem; opacity: 0.5;">Secured by Instamojo • 100% Safe</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="border-top: 1px solid var(--glass-border); padding: 50px 0; text-align: center; color: var(--text-muted);">
+        <div class="container">
+            <p>&copy; 2026 The AI Side-Hustle. All rights reserved.</p>
+            <p style="font-size: 0.8rem; margin-top: 10px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Disclaimer: Results depend on your effort. This is not a get-rich-quick scheme. It is an educational resource.
+            </p>
+        </div>
+    </footer>
+
+    <nav class="navbar">
+        <a href="#" class="nav-link">Home</a>
+        <a href="#learn" class="nav-link">Learn</a>
+        <a href="#pricing" class="nav-btn">Get Blueprint</a>
+    </nav>
+
+    <script>
+        // --- 1. 3D TILT EFFECT (DESKTOP ONLY) ---
+        const cards = document.querySelectorAll('.tilt-card');
+
+        // Check if device supports hover (usually desktops)
+        if (window.matchMedia("(hover: hover)").matches) {
+            cards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    const rotateX = ((y - centerY) / centerY) * -5; // Max 5deg rotation
+                    const rotateY = ((x - centerX) / centerX) * 5;
+
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+                });
+            });
+        }
+
+        // --- 2. FADE IN OBSERVER ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
